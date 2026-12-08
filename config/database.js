@@ -14,6 +14,16 @@ const useSsl = String(process.env.DB_SSL || '').toLowerCase() === 'true'
   || /sslmode=require/i.test(process.env.DATABASE_URL || '')
   || /\.neon\.tech/i.test(`${process.env.DB_HOST || ''} ${process.env.DATABASE_URL || ''}`);
 
+// Require the active driver explicitly. Sequelize loads dialect modules through
+// a dynamic require, which Vercel's file tracer can miss and then the function
+// crashes with "Please install <driver> package manually".
+if (dialect === 'postgres') {
+  require('pg');
+  require('pg-hstore');
+} else if (dialect === 'mysql') {
+  require('mysql2');
+}
+
 const poolMax = Number(process.env.DB_POOL_MAX || 5);
 
 let sequelize;
