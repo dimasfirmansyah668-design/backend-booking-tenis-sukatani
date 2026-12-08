@@ -1,0 +1,6 @@
+{
+  "watch": ["server.js", "app.js", "config", "utils", "routes", "controllers", "models", "middlewares", "services"],
+  "ext": "js,json",
+  "ignore": ["node_modules", "*.test.js"],
+  "delay": 1000
+}
